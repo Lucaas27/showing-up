@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Showing Up: exercise demonstrations compared</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--ink:#1c1b19;--dim:#6b6862;--line:#e2dfd8;--accent:#2f6b4f}
+@media(prefers-color-scheme:dark){:root{--bg:#141413;--card:#1f1e1c;--ink:#f2f0ea;--dim:#a19d94;--line:#34322e;--accent:#7cc4a0}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,system-ui,sans-serif;padding:32px clamp(16px,4vw,56px) 80px}
+h1{font-size:30px;line-height:1.2;margin:0 0 8px;text-wrap:balance}
+.lead{color:var(--dim);max-width:65ch;margin:0 0 32px}
+section{margin:0 0 48px}
+h2{font-size:21px;margin:0 0 2px}
+.facts{color:var(--dim);margin:0 0 14px;max-width:80ch}
+.tag{color:var(--accent);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.media{aspect-ratio:16/10;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.media video,.media img{width:100%;height:100%;object-fit:contain;display:block}
+.pair img{width:50%}
+.none a{color:#2f6b4f}.none{color:#6b6862;font-size:14px;padding:16px;text-align:center}
+figcaption{padding:10px 12px;font-size:14px}
+figcaption small{display:block;color:var(--dim)}
+a{color:var(--accent)}
+</style>
+<h1>Exercise demonstrations compared</h1>
+<p class="lead">The same eight exercises from each source. Everything loads from its owner's own address, so this page needs a connection. Nothing was bought or copied.</p>
+<main id="out"></main>
+<script>
+const EXERCISES=["Barbell bench press","Barbell squat","Romanian deadlift","Lat pulldown","Dumbbell shoulder press","Leg press","Dumbbell bicep curl","Cable triceps pushdown"]
+const W="https://cdn.jsdelivr.net/gh/namnq/workout-free-videos@v2.2.0/media/video/"
+const R="https://raw.githubusercontent.com/RepDB/exercise-dataset/main/"
+const F="https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises/"
+const wv=(s,note)=>({video:W+s+".mp4",note})
+const rp=(s,note)=>({img:[R+"images/flat/"+s+"-start.webp",R+"images/flat/"+s+"-peak.webp"],note})
+const fe=s=>({img:[F+s+"/0.jpg",F+s+"/1.jpg"]})
+const an=(s,note)=>({img:["https://repdb.co/preview/images/animations/"+s+".webp"],note})
+const mk=(s,note)=>({link:"https://movekit.com/exercises/"+s,note})
+const ea=(s,i,note)=>({img:["https://static.wixstatic.com/media/3864fa_"+i+"f002.jpg/v1/fit/w_500,h_500,q_90/file.jpg"],link:"https://www.exerciseanimatic.com/product-page/"+s,note})
+const ym=(i,note)=>({video:"https://ymove.app/api/free/"+i,note})
+const ed=(i,note)=>({img:["https://static.exercisedb.dev/media/"+i+".gif"],note})
+const wg=(i,note)=>({video:"https://wger.de/media/exercise-video/"+i,note})
+const SOURCES=[
+{name:"Workout Free Videos",kind:"AI-generated video",url:"https://github.com/namnq/workout-free-videos",facts:"Free, CC0, no credit needed. 143 exercises.",items:[wv("barbell-bench-press"),wv("barbell-back-squat"),wv("dumbbell-romanian-deadlift","Dumbbell version: no barbell one"),wv("lat-pull-down"),wv("seated-dumbbell-press"),wv("leg-press"),wv("alternating-standing-dumbbell-curl","Alternating arms"),wv("cable-tricep-extension-with-v-bar")]},
+{name:"RepDB, free set",kind:"Illustration",url:"https://github.com/RepDB/exercise-dataset",facts:"Free with a credit line in the app. 708 exercises, start and end positions.",items:[rp("bench-press"),rp("squat"),rp("romanian-deadlift"),rp("lat-pulldown"),rp("dumbbell-shoulder-press"),rp("leg-press"),rp("bicep-curl"),rp("tricep-pushdown")]},
+{name:"RepDB Standard",kind:"Animated illustration",url:"https://repdb.co/exercise-animations/",facts:"$499 once, no credit needed. 668 animated exercises. Public previews only, so some are the nearest exercise shown.",items:[{why:"No public preview of this one",link:"https://repdb.co/exercises/bench-press/"},an("front-squat","Front squat shown"),{link:"https://repdb.co/exercises/romanian-deadlift/"},an("reverse-grip-lat-pulldown","Reverse grip shown"),{link:"https://repdb.co/exercises/dumbbell-shoulder-press/"},{link:"https://repdb.co/exercises/leg-press/"},an("bicep-curl"),an("single-arm-tricep-pushdown","One-arm version shown")]},
+{name:"MoveKit",kind:"3D animation",url:"https://movekit.com/licensing",facts:"One payment of £159 to £309 by pack, or £3.99 a clip. No credit needed. 711 exercises. Their previews only play on their own site, with a watermark.",items:[mk("barbell-bench-press"),mk("barbell-squat"),mk("barbell-romanian-deadlift"),mk("lat-pulldown"),mk("dumbbell-seated-overhead-press"),mk("machine-leg-press"),mk("dumbbell-curl"),mk("cable-bar-pushdown")]},
+{name:"Exercise Animatic",kind:"3D animation",url:"https://www.exerciseanimatic.com/license",facts:"One payment: $1 a clip, or $599 for everything. No credit needed. 2,600+ clips. Stills here: tap one to watch it on their site, with a watermark.",items:[ea("barbell-bench-press","dd73310bd12d4f32985e1be7cd4312c5"),ea("barbell-squats","6596ac18bbe64e2b92d318b524c3c9ef"),ea("barbell-romanian-deadlift","fed63ca861f94cbb95f678e564e95942"),ea("lat-pull-down-wide-grip","bdeb9d90d50349efb8e14496325fcedd"),ea("dumbbell-seated-shoulder-press","b3f3bf52ee124b0eb4f4e58748b2b514"),ea("incline-45-degree-leg-press-machine","640c9b2e533543b7b0c17ad97672ceba"),ea("dumbbell-alternate-biceps-curl","48c674f0e0144bae8117eaaca71eeafd"),ea("cable-triceps-push-down-straight-bar","935a538fccff4a159aa59e4df5ab0d6b")]},
+{name:"Your Move, free set",kind:"Real people",url:"https://ymove.app/free-exercise-videos",facts:"Free with a credit line, but only 25 exercises. The full library is a monthly subscription, and hosting the files ourselves needs a quote.",items:[ym("dd7e706c-2086-4f4b-867f-d7fece2f720d"),ym("fd0eaa34-d14b-4421-b41c-1669f93253b3"),{},ym("a695c691-cf4f-4d93-92e4-b832c08de504"),{},ym("d0bc669e-0d78-46f0-95f1-86503ab746e1"),{},ym("3875dae4-14a6-4533-84d3-ef9acbadbaea")]},
+{name:"wger",kind:"Real people",url:"https://wger.de",facts:"Free with credit, and edited clips must be shared under the same licence. Uploaded by many people, for only 93 exercises.",items:[wg("73/cfb72002-898f-443a-a124-a0bce8a2e6ad.MP4"),wg("615/341081aa-218d-4011-8e71-fe3ffde3a20e.mp4"),wg("507/b683ff23-5eb7-4631-bd82-12ca7cd61165.mp4"),wg("355/f4e760e3-bc34-4aa1-a1b4-650a07338377.mp4"),wg("567/ba7c85db-40f6-4dde-87f2-c44bc4ff2616.mp4"),wg("371/bbc36231-27d3-4038-97eb-29c8c28b4c42.mp4"),wg("92/4b2bd6aa-6104-48c1-a7db-4a333dc2aff0.mp4"),wg("1900/f7a3e1ae-0cc7-4988-a82e-58e7a5a8e215.MP4","Rope version")]},
+{name:"ExerciseDB, free version",kind:"3D animation",url:"https://oss.exercisedb.dev/docs",facts:"For comparison only: small clips of 180 pixels, not for commercial use, and we couldn't find who made them.",items:[ed("EIeI8Vf"),ed("qXTaZnJ"),ed("wQ2c4XD"),{why:"Did not load"},ed("znQUdHY"),ed("10Z2DXU"),{},ed("3ZflifB")]},
+{name:"Free Exercise DB",kind:"Photos",url:"https://github.com/yuhonas/free-exercise-db",facts:"For comparison only: its owner says not to assume that the photos are free to use.",items:[fe("Barbell_Bench_Press_-_Medium_Grip"),fe("Barbell_Squat"),fe("Romanian_Deadlift"),fe("Wide-Grip_Lat_Pulldown"),fe("Dumbbell_Shoulder_Press"),fe("Leg_Press"),fe("Dumbbell_Bicep_Curl"),fe("Triceps_Pushdown")]},
+]
+
+const out=document.getElementById('out')
+const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+for(const s of SOURCES){
+  const sec=el('section');sec.append(el('h2','',s.name))
+  const f=el('p','facts');f.append(el('span','tag',s.kind+'. '),s.facts+' ');const a=el('a','','Source');a.href=s.url;a.target='_blank';a.rel='noreferrer';f.append(a);sec.append(f)
+  const g=el('div','grid')
+  EXERCISES.forEach((name,i)=>{
+    const it=s.items[i]||{},fig=el('figure'),m=el('div','media'+(it.img?.length>1?' pair':''))
+    if(it.video){const v=el('video');v.src=it.video;v.muted=v.loop=v.autoplay=v.playsInline=true;v.controls=true;v.preload='none';m.append(v)}
+    else if(it.img)for(const u of it.img){const p=el('img');p.src=u;p.alt=name;p.loading='lazy';p.referrerPolicy='no-referrer';if(it.link){const l=el('a');l.href=it.link;l.target='_blank';l.rel='noreferrer';l.style.cssText='display:flex;height:100%;justify-content:center';p.style.width='auto';l.append(p);m.append(l)}else m.append(p)}
+    else if(it.link){const n=el('div','none'),l=el('a','','Watch it on their site');l.href=it.link;l.target='_blank';l.rel='noreferrer';n.append(l);m.append(n)}
+    else m.append(el('div','none',it.why||'Not in this source'))
+    const c=el('figcaption','',name);if(it.note)c.append(el('small','',it.note));fig.append(m,c);g.append(fig)
+  })
+  sec.append(g);out.append(sec)
+}
+</script>
+</html>
